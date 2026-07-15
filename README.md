@@ -1,6 +1,6 @@
 # Forkproof
 
-**A version control system for AI images. Every image you generate is saved like a Git commit. You can branch off past ideas, and when you finally approve a design, we lock it down safely so you can easily prove you made it.**
+**Forkproof version-controls AI generations like Git — but it doesn't just track history, it enforces it. Every fork, every retry, every self-correction is automatically verified against your rules and permanently locked as proof.**
 
 Built for the [Backblaze Generative Media Hackathon](https://backblaze-generative-media.devpost.com/) using **Backblaze B2**, the **Genblaze SDK**, and a cool multi-provider AI pipeline.
 
@@ -10,19 +10,36 @@ Built for the [Backblaze Generative Media Hackathon](https://backblaze-generativ
 
 Generating AI media can get messy. You often generate dozens of images, tweak prompts, and completely lose track of what prompt made which picture. Even worse, if you need to prove to a client that you actually generated an image, you have no solid proof or history to back it up. 
 
-Forkproof fixes this by treating AI generation just like software engineering. Everything is versioned, every remix is tracked back to its parent, and approved releases are locked safely so nobody can tamper with them.
+Forkproof fixes this by treating AI generation just like software engineering. Everything is versioned, every remix is tracked back to its parent, and approved releases are locked safely so nobody can tamper with them. But we go a step further: it's not just a history tracker, it's a strict compliance pipeline. We automatically grade and fix your generations against your project's rules before they ever get approved.
 
 ## Core Features
 
 - **Generate & Track** — Every single AI generation is saved as a "commit" with all the details attached (prompt, which AI provider was used, and a secure hash).
+  *Example: An agency generates 50 logo variations. Instead of losing track of which prompt made which logo, they can click any image and instantly see the exact prompt and model used to create it.*
+
 - **Forking (Branching)** — Want to try a different color on an old generation? Just fork it! The new image is linked to the old one, building a nice visual history tree.
+  *Example: A creator likes a generated character but wants them standing in the rain. They fork the original image, add "in the rain" to the prompt, and the app visually links the two versions together.*
+
 - **Approve & Lock Down** — When you approve a generation, we copy it to a special Backblaze B2 folder with **Object Lock** turned on for a strict 30-day period. This makes it impossible to delete or tamper with.
+  *Example: A freelancer delivers a final asset to a corporate client. They click 'Approve', locking the file in B2 so they have legally undeniable proof of when and how the asset was created.*
+
 - **Verification Pages** — You can share a public, no-login link (`/verify/:id`) to prove your asset's history. This link never breaks or expires because our backend instantly generates a fresh, secure URL every time someone opens the page.
+  *Example: A regulatory body asks for proof that a submitted photo is AI-generated. You just send them the public link, and they can see the exact model, prompt, and cryptographic hash instantly.*
+
 - **AI-Enhanced Prompts (Auto-Fix)** — If your prompt fails our "Canon" rules (more on that below), our backend AI steps in, automatically rewrites your prompt to fix the mistakes, and tries again! We save this rewritten prompt as the `final_prompt` and show it transparently in the UI.
+  *Example: A user types "A cyberpunk car", but forgets the project rule "must be neon green". The AI automatically rewrites the prompt to "A cyberpunk car, colored neon green" and generates a compliant image on the next try.*
+
 - **Canon Rules Engine** — You can set strict rules (text and reference images) for a project. Every generation is automatically graded by a Vision AI (Groq Llama). If it fails, the AI fixes it and retries. (You can also delete a Canon from your dashboard later—don't worry, the actual reference images stay safely locked in B2 for compliance, we just hide it from future use).
+  *Example: You set a rule that your brand mascot always wears a red jacket. Generate 10 variations for a campaign — Forkproof automatically rejects and fixes any version where the AI accidentally drew a blue jacket, without you having to manually check each one.*
+
 - **Lineage Graph** — A beautiful, interactive graph that shows how all your ideas and branches connect together. We added an instant in-memory cache and a smart 150-node limit so the graph loads fast and never crashes your browser.
+  *Example: An art director wants to see the creative journey of a campaign. They open the graph and visually trace how a rough sketch evolved through 15 different forks into the final approved poster.*
+
 - **Projects (Workspaces)** — Organize your generations into separate projects. Switch between them from the navbar, and everything (generations, history, canons) stays scoped to whichever project is active. Every account gets a default project automatically on signup.
+  *Example: A freelancer is juggling work for Nike and Adidas. They switch to the "Nike" project in the navbar, and their feed instantly filters to only show Nike generations and Nike rules, keeping client data strictly isolated.*
+
 - **Model Choice & Multi-Provider Resilience** — You can manually pick your model (Auto, NVIDIA, or Hugging Face). Even better, if NVIDIA goes down or times out, the backend automatically falls back to Hugging Face so you never lose a generation!
+  *Example: You're working on a tight deadline and the primary AI provider goes down. Instead of getting a crash error, Forkproof seamlessly routes your prompt to a backup provider and delivers your image anyway.*
 
 ## How We Nailed the Hackathon Requirements
 
