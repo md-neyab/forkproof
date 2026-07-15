@@ -78,6 +78,7 @@ create table public.commits (
   modality text not null check (modality in ('image', 'video')),
   prompt text not null,
   final_prompt text,          -- AI-rewritten prompt for Canon compliance
+  note text,
   provider text not null,
   model text not null,
   
