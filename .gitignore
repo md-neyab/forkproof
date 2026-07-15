@@ -37,3 +37,6 @@ desktop.ini
 # --- Logs ---
 *.log
 npm-debug.log*
+
+# --- Project Docs ---
+PROGRESS.md
