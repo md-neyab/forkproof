@@ -58,7 +58,7 @@ def copy_and_lock_asset(source_key: str, release_key: str) -> dict:
         Bucket=bucket,
         Key=release_key,
         CopySource={"Bucket": bucket, "Key": source_key},
-        ObjectLockMode="GOVERNANCE",
+        ObjectLockMode="COMPLIANCE",
         ObjectLockRetainUntilDate=lock_until
     )
 
@@ -87,7 +87,7 @@ def upload_canon_reference(file_obj, key: str, content_type: str) -> dict:
         Key=key,
         Body=file_obj,
         ContentType=content_type,
-        ObjectLockMode="GOVERNANCE",
+        ObjectLockMode="COMPLIANCE",
         ObjectLockRetainUntilDate=lock_until
     )
 
