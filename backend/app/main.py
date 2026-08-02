@@ -9,7 +9,7 @@ from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.auth import get_current_user
-from app.routers import b2_router, generate_router, commits_router, public_router, canons_router, projects_router
+from app.routers import generate_router, commits_router, public_router, canons_router, projects_router
 
 app = FastAPI(
     title="Forkproof API",
