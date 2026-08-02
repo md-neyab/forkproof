@@ -8,3 +8,4 @@ python-multipart==0.0.20
 PyJWT==2.8.0
 genblaze
 genblaze-nvidia
+huggingface_hub
